@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"lgd_code":"T-JH-KOD"},"geometry":{"type":"Polygon","coordinates":[[[85.3,24.3],[85.8,24.3],[85.8,24.7],[85.3,24.7],[85.3,24.3]]]}},
+{"type":"Feature","properties":{"lgd_code":"T-JH-KOD-B1"},"geometry":{"type":"Polygon","coordinates":[[[85.5,24.4],[85.7,24.4],[85.7,24.6],[85.5,24.6],[85.5,24.4]]]}}
+]}

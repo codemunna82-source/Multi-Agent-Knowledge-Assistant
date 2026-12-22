@@ -1,0 +1,7 @@
+title,kind,level,location_lgd,constituency_kind,constituency_state_lgd,constituency_code,department,responsibilities,responsibilities_source_url
+Test Member of Parliament,elected,national,,lok_sabha,T-JH,T-LS-1,,Represents the constituency in Parliament,https://example.test/mp-duties
+Test Member of Legislative Assembly,elected,state,,vidhan_sabha,T-JH,T-VS-1,,,
+Test Border MLA,elected,state,,vidhan_sabha,T-JH,T-VS-2,,,
+Test District Magistrate,appointed,district,T-JH-KOD,,,,,Runs the district administration,https://example.test/dm-duties
+Test Executive Engineer Roads,appointed,state,,,,,Test Public Works Department,,
+Test Block Development Officer,appointed,local,T-JH-KOD-B1,,,,,,

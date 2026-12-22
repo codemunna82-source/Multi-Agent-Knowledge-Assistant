@@ -1,0 +1,4 @@
+category,location_lgd,office_title,office_area,department,source_url
+roads,T-JH,,,Test Public Works Department,https://example.test/routing/roads-state
+roads,T-JH-KOD,Test District Magistrate,,,https://example.test/routing/roads-district
+garbage_sanitation,T-JH-KOD-B1,Test Block Development Officer,,,https://example.test/routing/garbage-block

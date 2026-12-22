@@ -1,0 +1,12 @@
+level,lgd_code,parent_level,parent_lgd_code,name_en,name_hi,local_label
+country,T-IN,,,India,भारत,
+state,T-JH,country,T-IN,Jharkhand,झारखंड,
+state,T-BR,country,T-IN,Bihar,बिहार,
+division,T-JH-NC,state,T-JH,North Chotanagpur,उत्तरी छोटानागपुर,Division
+district,T-JH-KOD,division,T-JH-NC,Koderma,कोडरमा,
+district,T-BR-PAT,state,T-BR,Patna,पटना,
+subdivision,T-JH-KOD-S1,district,T-JH-KOD,Koderma Sadar,कोडरमा सदर,Sub-division
+block,T-JH-KOD-B1,subdivision,T-JH-KOD-S1,Markacho,मरकच्चो,Prakhand
+local_body,T-JH-KOD-P1,block,T-JH-KOD-B1,Test Panchayat,टेस्ट पंचायत,Gram Panchayat
+village,T-JH-KOD-V1,local_body,T-JH-KOD-P1,Markacho Village,मरकच्चो,Village
+block,T-BR-PAT-B1,district,T-BR-PAT,Phulwari,फुलवारी,Block

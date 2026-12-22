@@ -1,0 +1,4 @@
+kind,state_lgd,code,name,delimitation_year,location_lgds,partial
+lok_sabha,T-JH,T-LS-1,Test Koderma Lok Sabha,2008,T-JH-KOD,no
+vidhan_sabha,T-JH,T-VS-1,Test Koderma Vidhan Sabha,2008,T-JH-KOD-B1,no
+vidhan_sabha,T-JH,T-VS-2,Test Border Vidhan Sabha,2008,T-JH-KOD-B1,yes

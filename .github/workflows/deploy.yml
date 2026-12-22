@@ -1,0 +1,50 @@
+name: Deploy
+# Manual only. Needs an IAM role that GitHub can assume through OIDC (see docs/deployment.md).
+on:
+  workflow_dispatch:
+    inputs:
+      env: { description: "Environment", required: true, default: prod, type: choice, options: [prod, staging] }
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  PREFIX: nagrik-${{ inputs.env }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.env }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        run: |
+          TAG=${GITHUB_SHA::12}
+          docker build -t ${{ steps.ecr.outputs.registry }}/$PREFIX-api:$TAG apps/api
+          docker build --build-arg NEXT_PUBLIC_API_URL=${{ vars.API_URL }} -t ${{ steps.ecr.outputs.registry }}/$PREFIX-web:$TAG apps/web
+          docker push ${{ steps.ecr.outputs.registry }}/$PREFIX-api:$TAG
+          docker push ${{ steps.ecr.outputs.registry }}/$PREFIX-web:$TAG
+          echo "TAG=$TAG" >> $GITHUB_ENV
+      - name: Run database migrations
+        run: |
+          # Registers a task definition revision with the new image, then runs `alembic upgrade head` once.
+          scripts/ecs-run.sh "$PREFIX" "${{ steps.ecr.outputs.registry }}/$PREFIX-api:$TAG" alembic upgrade head
+      - uses: hashicorp/setup-terraform@v3
+      - name: Roll out (terraform apply with the new image tags)
+        working-directory: infra/terraform
+        run: |
+          echo '${{ secrets.TFVARS }}' > prod.auto.tfvars
+          terraform init -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
+            -backend-config="key=${{ inputs.env }}/terraform.tfstate" -backend-config="region=$AWS_REGION" \
+            -backend-config="dynamodb_table=${{ vars.TF_LOCK_TABLE }}"
+          terraform apply -auto-approve \
+            -var "api_image=${{ steps.ecr.outputs.registry }}/$PREFIX-api:$TAG" \
+            -var "web_image=${{ steps.ecr.outputs.registry }}/$PREFIX-web:$TAG"

@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["B008", "S101", "E501", "UP042", "UP047"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"alembic/env.py" = ["I"]
+"app/db/models/__init__.py" = ["F403", "F401"]

@@ -1,0 +1,13 @@
+region              = "ap-south-1"
+env                 = "prod"
+vpc_id              = "vpc-REPLACE"
+public_subnet_ids   = ["subnet-REPLACE-a", "subnet-REPLACE-b"]
+private_subnet_ids  = ["subnet-REPLACE-c", "subnet-REPLACE-d"]
+api_domain          = "api.example.org"
+web_domain          = "example.org"
+web_origin          = "https://example.org"
+api_certificate_arn = "arn:aws:acm:ap-south-1:111111111111:certificate/REPLACE"
+api_image           = "111111111111.dkr.ecr.ap-south-1.amazonaws.com/nagrik-prod-api:TAG"
+web_image           = "111111111111.dkr.ecr.ap-south-1.amazonaws.com/nagrik-prod-web:TAG"
+alarm_email         = "ops@example.org"
+# bedrock_model_id  = "REPLACE"   # leave unset to keep AI off

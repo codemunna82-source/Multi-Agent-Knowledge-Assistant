@@ -1,0 +1,5 @@
+office_title,office_area,full_name,party,term_start,term_end,source_url,email,phone,website,photo_url
+Test Member of Parliament,,Test Person One,Test Party A,2024-06-04,,https://example.test/mp/one,one@example.test,,https://example.test/one,
+Test Member of Parliament,,Test Person Zero,Test Party B,2019-05-23,2024-06-03,https://example.test/mp/zero,,,,
+Test Member of Legislative Assembly,,Test Person Two,Test Party A,2024-11-23,,https://example.test/mla/two,,,,
+Test District Magistrate,,Test Officer Three,,2025-01-10,,https://example.test/dm/three,,,,

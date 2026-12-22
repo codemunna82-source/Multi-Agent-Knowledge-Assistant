@@ -1,0 +1,30 @@
+# Local development stack: PostgreSQL (PostGIS + pgvector) and Redis.
+# Run the API and web app on the host (see README) for fast reloads.
+services:
+  db:
+    build: ./infra/postgres
+    environment:
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: civic
+      POSTGRES_DB: civic
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic -d civic"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  clamav: # optional: docker compose --profile scan up; then CIVIC_SCAN_BACKEND=clamav CIVIC_CLAMAV_HOST=localhost
+    image: clamav/clamav:stable
+    profiles: ["scan"]
+    ports: ["3310:3310"]
+volumes:
+  pgdata:
