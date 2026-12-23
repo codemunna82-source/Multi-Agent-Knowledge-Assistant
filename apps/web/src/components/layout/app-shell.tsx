@@ -6,6 +6,7 @@ import { RightRail } from "./right-rail";
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <LiveProvider>
+    <div aria-hidden className="tricolor-bar sticky top-0 z-40" />
     <div className="mx-auto flex min-h-dvh max-w-[1280px]">
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
         Skip to content

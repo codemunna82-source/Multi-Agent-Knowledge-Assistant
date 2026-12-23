@@ -1,11 +1,12 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "voice" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-brand text-brand-ink hover:opacity-90",
+  voice: "bg-accent text-accent-ink shadow-sm hover:brightness-95",
   secondary: "bg-surface-2 text-ink border border-border hover:bg-border/60",
   ghost: "text-ink-2 hover:bg-surface-2",
   danger: "bg-danger text-white hover:opacity-90",

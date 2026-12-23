@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: { default: "Nagrik: public issues, together", template: "%s | Nagrik" },
   description: "Raise local issues, follow your representatives, and build public awareness across India.",
 };
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f5f1" }, { media: "(prefers-color-scheme: dark)", color: "#111210" }] };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f5fa" }, { media: "(prefers-color-scheme: dark)", color: "#0a1022" }] };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

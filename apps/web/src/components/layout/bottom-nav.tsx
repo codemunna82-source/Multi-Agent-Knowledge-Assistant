@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
@@ -28,8 +28,8 @@ export function BottomNav() {
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 flex items-end border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
       {link(first)}
       {link(second)}
-      <Link href="/compose" aria-label="Post or report an issue" className="-mt-5 mb-2 grid h-14 w-14 place-items-center rounded-full bg-brand text-brand-ink shadow-lg">
-        <Plus aria-hidden className="h-7 w-7" />
+      <Link href="/compose" aria-label="Post or report an issue" className="-mt-5 mb-2 grid h-14 w-14 place-items-center rounded-full bg-accent text-accent-ink shadow-lg ring-4 ring-surface">
+        <Megaphone aria-hidden className="h-7 w-7" />
       </Link>
       {rest.map(link)}
     </nav>

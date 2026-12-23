@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 /* ---- Design tokens -------------------------------------------------------
-   Neutral, politically unaligned palette: warm paper + ink + a teal brand.
-   Deliberately avoids saffron/green/blue/red pairings that read as party colours.
+   "Raise your voice" theme: Ashoka-chakra navy (brand) + saffron (the voice accent, used
+   sparingly for calls to action) + India green (only for verified facts / resolved).
+   Used as a national palette, never as a party pairing; a thin tricolour stripe is the only
+   place all three meet. This is not an official government site and uses no state emblem.
    Light is default; dark follows the OS until the user picks a theme.        */
 :root {
-  --bg: #f7f5f1;
+  --bg: #f3f5fa;
   --surface: #ffffff;
-  --surface-2: #f0ede7;
-  --border: #e2ddd3;
-  --ink: #1b1a17;
-  --ink-2: #57534b;
-  --ink-3: #6f6a60;
-  --brand: #0e6b63;
+  --surface-2: #e9edf7;
+  --border: #d6dce9;
+  --ink: #0f1b3d;
+  --ink-2: #44506e;
+  --ink-3: #5a6584;
+  --brand: #1b3a8c;
   --brand-ink: #ffffff;
-  --brand-soft: #dff1ee;
+  --brand-soft: #e2e9fb;
   --fact: #1f7a45;
   --fact-soft: #e1f3e7;
   --allegation: #9a5a00;
@@ -22,20 +24,24 @@
   --opinion: #4b5563;
   --opinion-soft: #eceef1;
   --danger: #b42318;
-  --focus: #0e6b63;
+  --accent: #f59329;
+  --accent-ink: #2a1500;
+  --accent-soft: #fff1de;
+  --green: #138808;
+  --focus: #1b3a8c;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #111210;
-  --surface: #1a1b19;
-  --surface-2: #232420;
-  --border: #33342f;
-  --ink: #f1efe9;
-  --ink-2: #bdb9ae;
-  --ink-3: #9d998d;
-  --brand: #4fc3b6;
-  --brand-ink: #06201d;
-  --brand-soft: #123532;
+  --bg: #0a1022;
+  --surface: #111a33;
+  --surface-2: #1a2544;
+  --border: #2a3760;
+  --ink: #eef1fb;
+  --ink-2: #b9c2dd;
+  --ink-3: #97a2c4;
+  --brand: #9db8ff;
+  --brand-ink: #0a1535;
+  --brand-soft: #1b2a58;
   --fact: #6fd29a;
   --fact-soft: #14301f;
   --allegation: #f0b95a;
@@ -43,21 +49,25 @@
   --opinion: #b6bcc6;
   --opinion-soft: #272a2f;
   --danger: #f97066;
-  --focus: #4fc3b6;
+  --accent: #ffb25e;
+  --accent-ink: #2a1500;
+  --accent-soft: #3a2608;
+  --green: #5fd16a;
+  --focus: #9db8ff;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111210;
-    --surface: #1a1b19;
-    --surface-2: #232420;
-    --border: #33342f;
-    --ink: #f1efe9;
-    --ink-2: #bdb9ae;
-    --ink-3: #9d998d;
-    --brand: #4fc3b6;
-    --brand-ink: #06201d;
-    --brand-soft: #123532;
+    --bg: #0a1022;
+    --surface: #111a33;
+    --surface-2: #1a2544;
+    --border: #2a3760;
+    --ink: #eef1fb;
+    --ink-2: #b9c2dd;
+    --ink-3: #97a2c4;
+    --brand: #9db8ff;
+    --brand-ink: #0a1535;
+    --brand-soft: #1b2a58;
     --fact: #6fd29a;
     --fact-soft: #14301f;
     --allegation: #f0b95a;
@@ -65,7 +75,11 @@
     --opinion: #b6bcc6;
     --opinion-soft: #272a2f;
     --danger: #f97066;
-    --focus: #4fc3b6;
+    --accent: #ffb25e;
+    --accent-ink: #2a1500;
+    --accent-soft: #3a2608;
+    --green: #5fd16a;
+    --focus: #9db8ff;
     color-scheme: dark;
   }
 }
@@ -88,6 +102,9 @@
   --color-opinion: var(--opinion);
   --color-opinion-soft: var(--opinion-soft);
   --color-danger: var(--danger);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: "Inter", "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius-card: 1rem;
 }
@@ -103,3 +120,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Thin tricolour stripe: the one place saffron, white and green appear together. */
+.tricolor-bar { height: 4px; background: linear-gradient(90deg, #ff9933 0 33.33%, #ffffff 33.33% 66.66%, #138808 66.66% 100%); }
+.voice-hero { background: radial-gradient(120% 90% at 0% 0%, #2b4fb8 0%, #1b3a8c 45%, #0f1b3d 100%); color: #fff; }

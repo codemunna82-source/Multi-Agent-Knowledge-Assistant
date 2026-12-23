@@ -126,7 +126,7 @@ export function Composer({ onPosted, initialBody = "" }: { onPosted?: () => void
             <ImagePlus aria-hidden className="h-4 w-4" />{uploading ? "Uploading…" : "Photo"}
           </Button>
           <span className={`ml-auto tabular-nums ${n > POST_MAX ? "text-danger" : "text-ink-3"}`} aria-live="polite">{n}/{POST_MAX}</span>
-          <Button type="submit" disabled={!canSubmit(body, uploading, busy)}>{busy ? "Posting…" : "Post"}</Button>
+          <Button type="submit" variant="voice" disabled={!canSubmit(body, uploading, busy)}>{busy ? "Posting…" : "Post"}</Button>
         </div>
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       </div>
