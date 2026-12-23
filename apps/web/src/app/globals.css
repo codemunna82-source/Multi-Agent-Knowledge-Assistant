@@ -1,22 +1,21 @@
 @import "tailwindcss";
 
 /* ---- Design tokens -------------------------------------------------------
-   "Raise your voice" theme: Ashoka-chakra navy (brand) + saffron (the voice accent, used
-   sparingly for calls to action) + India green (only for verified facts / resolved).
-   Used as a national palette, never as a party pairing; a thin tricolour stripe is the only
-   place all three meet. This is not an official government site and uses no state emblem.
-   Light is default; dark follows the OS until the user picks a theme.        */
+   "Raise your voice" festive theme: rani pink (brand) + marigold (call-to-action) on warm
+   cream, with a saffron-to-pink-to-purple gradient for hero and the stripe. Lively, social-
+   media feel with Indian festival colours; no party pairing. Green stays for verified facts.
+   Not an official government site; no state emblem.                             */
 :root {
-  --bg: #f3f5fa;
+  --bg: #fff8f3;
   --surface: #ffffff;
-  --surface-2: #e9edf7;
-  --border: #d6dce9;
-  --ink: #0f1b3d;
-  --ink-2: #44506e;
-  --ink-3: #5a6584;
-  --brand: #1b3a8c;
+  --surface-2: #fdeee6;
+  --border: #f0dccf;
+  --ink: #2a1230;
+  --ink-2: #5d4560;
+  --ink-3: #755f79;
+  --brand: #c8175d;
   --brand-ink: #ffffff;
-  --brand-soft: #e2e9fb;
+  --brand-soft: #fde4ee;
   --fact: #1f7a45;
   --fact-soft: #e1f3e7;
   --allegation: #9a5a00;
@@ -24,24 +23,24 @@
   --opinion: #4b5563;
   --opinion-soft: #eceef1;
   --danger: #b42318;
-  --accent: #f59329;
-  --accent-ink: #2a1500;
-  --accent-soft: #fff1de;
+  --accent: #ffb300;
+  --accent-ink: #2a1230;
+  --accent-soft: #fff3d1;
   --green: #138808;
-  --focus: #1b3a8c;
+  --focus: #c8175d;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0a1022;
-  --surface: #111a33;
-  --surface-2: #1a2544;
-  --border: #2a3760;
-  --ink: #eef1fb;
-  --ink-2: #b9c2dd;
-  --ink-3: #97a2c4;
-  --brand: #9db8ff;
-  --brand-ink: #0a1535;
-  --brand-soft: #1b2a58;
+  --bg: #140a19;
+  --surface: #1e1125;
+  --surface-2: #2a1833;
+  --border: #40264d;
+  --ink: #fbeef6;
+  --ink-2: #d5bcd0;
+  --ink-3: #b49aaf;
+  --brand: #ff7eb0;
+  --brand-ink: #2a0a1a;
+  --brand-soft: #42102b;
   --fact: #6fd29a;
   --fact-soft: #14301f;
   --allegation: #f0b95a;
@@ -49,25 +48,25 @@
   --opinion: #b6bcc6;
   --opinion-soft: #272a2f;
   --danger: #f97066;
-  --accent: #ffb25e;
-  --accent-ink: #2a1500;
-  --accent-soft: #3a2608;
+  --accent: #ffc247;
+  --accent-ink: #2a1230;
+  --accent-soft: #3d2b08;
   --green: #5fd16a;
-  --focus: #9db8ff;
+  --focus: #ff7eb0;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a1022;
-    --surface: #111a33;
-    --surface-2: #1a2544;
-    --border: #2a3760;
-    --ink: #eef1fb;
-    --ink-2: #b9c2dd;
-    --ink-3: #97a2c4;
-    --brand: #9db8ff;
-    --brand-ink: #0a1535;
-    --brand-soft: #1b2a58;
+    --bg: #140a19;
+    --surface: #1e1125;
+    --surface-2: #2a1833;
+    --border: #40264d;
+    --ink: #fbeef6;
+    --ink-2: #d5bcd0;
+    --ink-3: #b49aaf;
+    --brand: #ff7eb0;
+    --brand-ink: #2a0a1a;
+    --brand-soft: #42102b;
     --fact: #6fd29a;
     --fact-soft: #14301f;
     --allegation: #f0b95a;
@@ -75,11 +74,11 @@
     --opinion: #b6bcc6;
     --opinion-soft: #272a2f;
     --danger: #f97066;
-    --accent: #ffb25e;
-    --accent-ink: #2a1500;
-    --accent-soft: #3a2608;
+    --accent: #ffc247;
+    --accent-ink: #2a1230;
+    --accent-soft: #3d2b08;
     --green: #5fd16a;
-    --focus: #9db8ff;
+    --focus: #ff7eb0;
     color-scheme: dark;
   }
 }
@@ -121,6 +120,7 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Thin tricolour stripe: the one place saffron, white and green appear together. */
-.tricolor-bar { height: 4px; background: linear-gradient(90deg, #ff9933 0 33.33%, #ffffff 33.33% 66.66%, #138808 66.66% 100%); }
-.voice-hero { background: radial-gradient(120% 90% at 0% 0%, #2b4fb8 0%, #1b3a8c 45%, #0f1b3d 100%); color: #fff; }
+ /* Festive gradient stripe and hero. */
+.tricolor-bar { height: 4px; background: linear-gradient(90deg, #ff9f1c, #ff4f87 50%, #7b2ff7); }
+.voice-hero { background: linear-gradient(135deg, #ff8a1f 0%, #e6195f 55%, #6a1fb5 100%); color: #fff; }
+.bg-voice { background-image: linear-gradient(90deg, #ffb300, #ff7a9c); }
